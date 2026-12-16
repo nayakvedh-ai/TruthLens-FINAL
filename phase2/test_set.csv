@@ -1,0 +1,11 @@
+query,expected_result,expected_text
+What are the library hours?,YES,9:00 AM to 5:00 PM
+Can reference books be borrowed?,YES,cannot be borrowed
+How many computer terminals are in the library?,YES,10 computer terminals
+Does the library provide Wi-Fi?,YES,Wi-Fi are available
+Who may use the RVITM library facilities?,YES,Only RVITM students and staff
+Is an ID card needed to enter the library?,YES,ID card is required
+Are mobile phones allowed in the library?,YES,strictly prohibited
+What are the office hours on weekdays?,YES,Monday to Friday
+What is the Sunday hostel mess menu?,NO,I don't have that information
+Who is the prime minister of India?,NO,I can only help with RVITM

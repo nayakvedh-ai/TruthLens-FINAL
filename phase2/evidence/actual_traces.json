@@ -1,0 +1,161 @@
+[
+  {
+    "query": "What are the library hours?",
+    "answer": "According to the local knowledge base: Library working hours: 9:00 AM to 5:00 PM on all working days.",
+    "proof": {
+      "query": "What are the library hours?",
+      "result": "YES",
+      "root": "What are the library hours?",
+      "branches": [
+        {
+          "fact": "Library working hours: 9:00 AM to 5:00 PM on all working days.",
+          "matched_terms": [
+            "hour",
+            "library"
+          ],
+          "verdict": "supports answer"
+        }
+      ]
+    },
+    "forward_chaining": {
+      "goal": "What are the library hours?",
+      "steps": [
+        {
+          "rule": "IF query is RVITM-related AND a local fact matches query terms THEN return the fact",
+          "substitution": {
+            "query_terms": [
+              "hour",
+              "library"
+            ],
+            "matched_fact": "Library working hours: 9:00 AM to 5:00 PM on all working days.",
+            "section": "Library hours"
+          },
+          "result": "derived"
+        }
+      ]
+    },
+    "backward_chaining": {
+      "goal": "What are the library hours?",
+      "steps": [
+        {
+          "subgoal": "Find a knowledge-base fact supporting the requested topic",
+          "substitution": {
+            "topic_terms": [
+              "hour",
+              "library"
+            ],
+            "fact": "Library working hours: 9:00 AM to 5:00 PM on all working days."
+          },
+          "result": "proved"
+        }
+      ]
+    }
+  },
+  {
+    "query": "Can reference books be borrowed?",
+    "answer": "According to the local knowledge base: Reference books are for use inside the library and cannot be borrowed.",
+    "proof": {
+      "query": "Can reference books be borrowed?",
+      "result": "YES",
+      "root": "Can reference books be borrowed?",
+      "branches": [
+        {
+          "fact": "Reference books are for use inside the library and cannot be borrowed.",
+          "matched_terms": [
+            "book",
+            "borrow",
+            "reference"
+          ],
+          "verdict": "supports answer"
+        }
+      ]
+    },
+    "forward_chaining": {
+      "goal": "Can reference books be borrowed?",
+      "steps": [
+        {
+          "rule": "IF query is RVITM-related AND a local fact matches query terms THEN return the fact",
+          "substitution": {
+            "query_terms": [
+              "book",
+              "borrow",
+              "reference"
+            ],
+            "matched_fact": "Reference books are for use inside the library and cannot be borrowed.",
+            "section": "Library borrowing and facilities"
+          },
+          "result": "derived"
+        }
+      ]
+    },
+    "backward_chaining": {
+      "goal": "Can reference books be borrowed?",
+      "steps": [
+        {
+          "subgoal": "Find a knowledge-base fact supporting the requested topic",
+          "substitution": {
+            "topic_terms": [
+              "book",
+              "borrow",
+              "reference"
+            ],
+            "fact": "Reference books are for use inside the library and cannot be borrowed."
+          },
+          "result": "proved"
+        }
+      ]
+    }
+  },
+  {
+    "query": "What is the Sunday hostel mess menu?",
+    "answer": "I don't have that information in the local knowledge base. Please contact the college office.",
+    "proof": {
+      "query": "What is the Sunday hostel mess menu?",
+      "result": "NO",
+      "root": "What is the Sunday hostel mess menu?",
+      "branches": [
+        {
+          "fact": "No sufficiently matching fact was found in knowledge.md",
+          "matched_terms": [],
+          "verdict": "NO: answer withheld"
+        }
+      ]
+    },
+    "forward_chaining": {
+      "goal": "What is the Sunday hostel mess menu?",
+      "steps": [
+        {
+          "rule": "IF no supported matching fact exists THEN abstain",
+          "substitution": {
+            "query_terms": [
+              "hostel",
+              "menu",
+              "mess",
+              "sunday"
+            ],
+            "matched_fact": null
+          },
+          "result": "derived: NO"
+        }
+      ]
+    },
+    "backward_chaining": {
+      "goal": "What is the Sunday hostel mess menu?",
+      "steps": [
+        {
+          "subgoal": "Find a knowledge-base fact supporting the requested topic",
+          "substitution": {
+            "topic_terms": [
+              "hostel",
+              "menu",
+              "mess",
+              "sunday"
+            ],
+            "fact": null
+          },
+          "result": "unproved; answer is NO"
+        }
+      ]
+    }
+  }
+]

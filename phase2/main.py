@@ -40,23 +40,39 @@ def facts():
             result.append({"section": section, "text": line[2:].strip()})
     return result
 
-def words(s): return set(re.findall(r"[a-z0-9]+", s.lower()))
+def words(s):
+    """Normalize common plurals and synonyms before local fact matching."""
+    s = s.lower().replace("wi-fi", "wifi")
+    tokens = re.findall(r"[a-z0-9]+", s)
+    aliases = {
+        "timing": "hour", "timings": "hour", "hours": "hour",
+        "borrowed": "borrow", "borrowing": "borrow",
+        "books": "book", "terminals": "terminal",
+        "facilities": "facility", "phones": "phone",
+        "weekdays": "weekday", "saturdays": "saturday",
+        "admissions": "admission", "enquiries": "enquiry",
+        "inquiries": "enquiry",
+        "inquiry": "enquiry", "emails": "email", "needed": "required",
+        "need": "required", "enter": "access", "entering": "access",
+    }
+    return {aliases.get(token, token) for token in tokens}
 
 def reason(query):
     """Small deterministic fact retriever with explicit proof and trace trees."""
     q = query.strip(); qw = words(q); fs = facts()
-    stop = {"what","is","are","the","a","an","of","to","for","in","on","at","how","can","do","i","my","about","please","tell","me","and","or","does","when","where","which","who"}
+    stop = {"what","is","are","the","a","an","of","to","for","in","on","at","how","can","do","i","my","about","please","tell","me","and","or","does","when","where","which","who","many","number","be","been","being","have","has","had","will","would","could","should","may","might","it","this","that","there","get","use","provide","available","please","rvitm"}
     terms = qw - stop
     in_scope = bool(qw & {"rvitm","college","admission","admissions","hostel","library","attendance","exam","exams","fee","fees","campus","timetable","academic","scholarship","transport","canteen","placement","wifi","library","hall","ticket","semester","working","hours","documents","books","book","id","ragging","mobile","complaint","office"})
     scored=[]
     for f in fs:
-        fw=words(f["text"] + " " + f["section"]); overlap=terms & fw
-        if overlap: scored.append((len(overlap), f, sorted(overlap)))
+        fw=words(f["text"]); overlap=terms & fw
+        coverage=(len(overlap) / len(terms)) if terms else 0
+        # Requiring strong coverage stops an incidental word such as "Sunday"
+        # from making a different hostel fact look like evidence for a menu.
+        if overlap and coverage >= 0.75:
+            scored.append((len(overlap), f, sorted(overlap)))
     scored.sort(key=lambda x:(-x[0],x[1]["section"],x[1]["text"]))
-    # A useful answer must match at least two query terms, or one distinctive term.
-    picked=[x for x in scored if x[0]>=2][:3]
-    if not picked and scored and len(terms & words(scored[0][1]["text"])) == 1 and len(terms) <= 2:
-        picked=scored[:1]
+    picked=[x for x in scored if x[0] >= min(2, len(terms))][:3]
     if not in_scope:
         ans="I can only help with RVITM college information from the local knowledge base."
     elif not picked:
