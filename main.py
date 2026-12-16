@@ -27,6 +27,7 @@ def init():
         CREATE TABLE IF NOT EXISTS verifications(message_id INTEGER PRIMARY KEY, score REAL, details TEXT);
         CREATE TABLE IF NOT EXISTS test_results(test_id INTEGER PRIMARY KEY AUTOINCREMENT, query TEXT, expected TEXT,
           actual TEXT, correct INTEGER, latency_ms INTEGER);
+        """)
 init()
 
 def facts():
